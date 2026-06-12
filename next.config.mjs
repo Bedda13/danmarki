@@ -2,6 +2,7 @@
 const nextConfig = {
   output: 'export',
   distDir: 'out',
+  basePath: '/danmarki',
   trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,
