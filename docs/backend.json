@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a product category.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "printer": { "type": "string" },
+        "isOutOfStock": { "type": "boolean" }
+      },
+      "required": ["id", "name"]
+    },
+    "Product": {
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a menu item.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "categoryId": { "type": "string" },
+        "isOutOfStock": { "type": "boolean" }
+      },
+      "required": ["id", "name", "categoryId"]
+    },
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "type": "object",
+      "description": "Global configuration for the restaurant.",
+      "properties": {
+        "restaurantName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "ticketFooter": { "type": "string" },
+        "deliveryFee": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "enableTax": { "type": "boolean" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password", "anonymous"]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": { "$ref": "#/backend/entities/Category" },
+          "description": "Publicly readable categories."
+        }
+      },
+      {
+        "path": "/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": { "$ref": "#/backend/entities/Product" },
+          "description": "Publicly readable products."
+        }
+      },
+      {
+        "path": "/settings/{settingId}",
+        "definition": {
+          "entityName": "RestaurantSettings",
+          "schema": { "$ref": "#/backend/entities/RestaurantSettings" },
+          "description": "Publicly readable settings."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "identifier": "default",
+  "description": "Capabilities for the main window",
+  "windows": [
+    "*"
+  ],
+  "permissions": [
+    "shell:allow-open",
+    "sql:default"
+  ]
+}
